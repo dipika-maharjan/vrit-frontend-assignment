@@ -1,63 +1,93 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
+  const cards = [
+    {
+      title: "Start with Clarity",
+      subtitle: "Step into a better learning path.",
+      text: "Overwhelmed by too many learning options? SkillShikshya provides a clear, curated roadmap from the start. Whether you're a beginner or upskilling, we have a path tailored to your growth.",
+      emoji: "🤔",
+      bg: "bg-[#f45b5f]",
+      arrow: "↗",
+    },
+    {
+      title: "Learn by Doing",
+      subtitle: "Practical skills, real projects.",
+      text: "Theory is great, but action is better. At SkillShikshya, you learn by doing. Hands-on projects and real-world scenarios help you build, break, and create-leading to true mastery.",
+      emoji: "📝",
+      bg: "bg-[#5a9aa8]",
+      arrow: "↗",
+    },
+    {
+      title: "Get Mentored & Supported",
+      subtitle: "You're not learning alone.",
+      text: "Stuck or need feedback? SkillShikshya's community of mentors and learners has your back with live support, interactive discussions, and expert insights. You're never on your own.",
+      emoji: "🙋",
+      bg: "bg-[#716ab4]",
+      arrow: "↗",
+    },
+    {
+      title: "Achieve & Showcase",
+      subtitle: "Build your portfolio, get job-ready.",
+      text: "Your journey ends with achievement. Each completed project builds a portfolio showcasing your skills and job readiness, bringing you closer to that dream job, promotion, or your own venture.",
+      emoji: "💻",
+      bg: "bg-[#b29266]",
+      arrow: "↗",
+    },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="min-h-screen bg-[radial-gradient(circle_at_15%_10%,#f5f5f5_0%,#ececec_45%,#e6e6e6_100%)] px-6 py-10 text-[#2f2f34] md:px-10">
+      <main className="mx-auto w-full max-w-6xl">
+        <p className="mb-4 text-center text-xl font-medium md:text-4xl">
+          Note: Hover the component to view the animation &amp; Click the arrow icon
+        </p>
+
+        <section className="mb-8">
+          <p className="text-2xl font-semibold text-[#43444a] md:text-4xl">
+            Your SkillShikshya Journey
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <h1 className="mt-2 text-4xl font-black tracking-tight text-[#2f2f34] md:text-6xl">
+            <span className="text-[#1fa06f]">Step</span> In. <span className="text-[#1fa06f]">Skill</span> Up. <span className="text-[#1fa06f]">Stand</span> Out. <span className="align-middle text-3xl md:text-5xl">🚀</span>
+          </h1>
+        </section>
+
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {cards.map((card) => (
+            <article
+              key={card.title}
+              className={`group relative overflow-hidden rounded-[26px] px-8 py-7 text-white shadow-[0_15px_40px_rgba(30,30,30,0.16)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_45px_rgba(0,0,0,0.24)] ${card.bg}`}
+            >
+              <a
+                href="#"
+                aria-label={`Open ${card.title}`}
+                className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-2xl font-bold backdrop-blur-sm transition-all duration-300 hover:bg-white/25 group-hover:translate-x-1 group-hover:-translate-y-1"
+              >
+                {card.arrow}
+              </a>
+
+              <h2 className="max-w-[80%] text-4xl font-extrabold leading-tight md:text-5xl">
+                {card.title}
+              </h2>
+              <p className="mt-2 text-2xl font-bold md:text-3xl">{card.subtitle}</p>
+              <p className="mt-6 max-w-[95%] text-lg leading-relaxed text-white/95 md:text-[22px]">
+                {card.text}
+              </p>
+
+              <div className="pointer-events-none absolute -bottom-4 -left-2 select-none text-[110px] opacity-90 transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-3 md:text-[130px]">
+                {card.emoji}
+              </div>
+            </article>
+          ))}
+        </section>
+
+        <div className="mt-10 flex justify-center md:justify-end">
+          <Link
+            href="/hot"
+            className="rounded-full bg-[#1fa06f] px-6 py-3 text-lg font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#17825b]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            View What&apos;s Hot Page
+          </Link>
         </div>
       </main>
     </div>
